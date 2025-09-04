@@ -1,0 +1,116 @@
+{% load static %}
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro'yxatdan o'tish - TortBuyurtma</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%;">
+    <div class="card-header text-center">
+      <h5 class="mb-0">Ro'yxatdan o'tish</h5>
+    </div>
+
+    <div class="card-body">
+      <!-- Tab menyu -->
+      <ul class="nav nav-pills mb-3 justify-content-center" id="registerTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="customer-tab" data-bs-toggle="pill" data-bs-target="#customer" type="button">Foydalanuvchi</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="baker-tab" data-bs-toggle="pill" data-bs-target="#baker" type="button">Sotuvchi</button>
+        </li>
+      </ul>
+
+ <!-- Tab kontent -->
+ <div class="tab-content" id="registerTabContent">
+ <!-- Foydalanuvchi -->
+<div class="tab-pane fade show active" id="customer">
+  <form id="signup-form" method="POST">
+    {% csrf_token %}
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="firstName" class="form-label">Ism</label>
+        <input type="text" name="firstname" class="form-control" id="firstName" required>
+      </div>
+      <div class="col-md-6">
+        <label for="lastName" class="form-label">Familiya</label>
+        <input type="text" name="lastname" class="form-control" id="lastName" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="phone" class="form-label">Telefon raqami</label>
+      <div class="input-group">
+        <span class="input-group-text">+998</span>
+        <input type="text" name="phone" class="form-control" id="phone" placeholder="XX XXX XX XX" required>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="code" class="form-label">Tasdiqlash kodi</label>
+      <input type="text" name="code" class="form-control" id="code" required>
+    </div>
+    <button type="submit" class="btn btn-danger w-100">Ro'yxatdan o'tish</button>
+  </form>
+</div>
+
+
+        <!-- Sotuvchi -->
+        <div class="tab-pane fade" id="baker">
+          <form method="POST">
+            {% csrf_token %}
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="bakerFirstName" class="form-label">Ism</label>
+                <input type="text" name="bakername" class="form-control" id="bakerFirstName">
+              </div>
+              <div class="col-md-6">
+                <label for="bakerLastName" class="form-label">Familiya</label>
+                <input type="text" name="bakerlastname" class="form-control" id="bakerLastName">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="bakeryName" class="form-label">Nonvoyxona nomi</label>
+              <input type="text" name="company" class="form-control" id="bakeryName">
+            </div>
+            <div class="mb-3">
+              <label for="location" class="form-label">Viloyat</label>
+              <input type="text" name="viloyat" class="form-control" id="location">
+            </div>
+            <div class="mb-3">
+              <label for="location0" class="form-label">Tuman</label>
+              <input type="text" name="tuman" class="form-control" id="location0">
+            </div>
+            <div class="mb-3">
+              <label for="bakerPhone" class="form-label">Telefon raqami</label>
+              <div class="input-group">
+                <span class="input-group-text">+998</span>
+                <input type="text" name="phone" class="form-control" id="bakerPhone" placeholder="XX XXX XX XX">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="bakerCode" class="form-label">Tasdiqlash kodi</label>
+              <input type="text" name="code" class="form-control" id="bakerCode">
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Ro'yxatdan o'tish</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center mt-3">
+        <p>Hisobingiz bormi?
+          <a href="{% url 'login' %}">Kirish</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/signup.js' %}"></script>
+  <script src="{% static 'js/otpcode.js' %}"></script>
+</body>
+</html>

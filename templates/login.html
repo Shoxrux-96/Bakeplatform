@@ -1,0 +1,32 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+        <h4 class="text-center mb-4">Tizimga kirish</h4>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="phone" class="form-label">Telefon raqamingiz</label>
+                <input type="text" class="form-control" id="phone" name="phone" placeholder="901234567">
+            </div>
+            <div class="mb-3">
+                <label for="code" class="form-label">Tasdiqlash kodi</label>
+                <input type="text" class="form-control" id="code" name="code" placeholder="sms kod">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Kirish</button>
+        </form>
+        <p class="text-center mt-3">
+            Hisobingiz yo‘qmi? <a href="{% url 'signup' %}">Ro‘yxatdan o‘ting</a>
+        </p>
+    </div>
+
+</body>
+</html>

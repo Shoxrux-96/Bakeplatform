@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Profilim - TortBuyurtma</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ffbe76;
+            --light-color: #fff9e6;
+            --dark-color: #2d3436;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .profile-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            padding: 60px 0 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+        }
+
+        .nav-pills .nav-link {
+            color: var(--dark-color);
+        }
+
+        .order-card, .product-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .order-card:hover, .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #ff5252;
+            border-color: #ff5252;
+        }
+
+        .order-progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .customizer-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .size-selector, .baker-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size-option, .baker-option {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .size-option:hover, .baker-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .size-option.selected, .baker-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 107, 107, 0.1);
+        }
+
+        .order-summary {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-birthday-cake me-2 text-primary"></i>TortBuyurtma
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="#" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-home"></i>
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i> Ali Valiyev
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Mening Profilim</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-shopping-bag me-2"></i>Buyurtmalarim</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-heart me-2"></i>Sevimlilar</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Chiqish</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="container mb-5 mt-3">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3" alt="Avatar" class="rounded-circle mb-3" width="100" height="100">
+                        <h4>Ali Valiyev</h4>
+                        <p class="text-muted">+998 90 123 45 67</p>
+                        <p class="text-muted">Toshkent shahar, Yunusobod tumani</p>
+                        <button class="btn btn-outline-primary w-100 mb-2" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            <i class="fas fa-edit me-1"></i> Profilni Tahrirlash
+                        </button>
+                        <button class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#addressModal">
+                            <i class="fas fa-map-marker-alt me-1"></i> Manzilni O'zgartirish
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Statistika</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Buyurtmalar:</span>
+                            <span class="fw-bold">12</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Jami Sarflangan:</span>
+                            <span class="fw-bold">1,450,000 so'm</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Status:</span>
+                            <span class="badge bg-success">Faol</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Tezkor Buyurtma</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#orderModal">
+                            <i class="fas fa-plus me-1"></i> Yangi Buyurtma
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-8">
+                <ul class="nav nav-pills mb-4" id="profileTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="orders-tab" data-bs-toggle="pill" data-bs-target="#orders" type="button" role="tab">Buyurtmalarim</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="favorites-tab" data-bs-toggle="pill" data-bs-target="#favorites" type="button" role="tab">Sevimlilar</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="reviews-tab" data-bs-toggle="pill" data-bs-target="#reviews" type="button" role="tab">Sharhlar</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="profileTabContent">
+                    <!-- Orders Tab -->
+                    <div class="tab-pane fade show active" id="orders" role="tabpanel">
+                        <h4 class="mb-4">Oxirgi Buyurtmalar</h4>
+
+                        <div class="card order-card">
+                            <div class="card-body">
+                                <span class="status-badge badge bg-warning text-dark">Jarayonda</span>
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3" alt="Product" class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Chokoladli Tort</h5>
+                                        <p class="text-muted mb-1">Osiyo Nonvoyi</p>
+                                        <p class="mb-1">Miqdor: 1 ta • Katta</p>
+                                        <p class="mb-0">Buyurtma raqami: #TB12345</p>
+                                        <div class="progress mt-2 order-progress">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small class="text-muted">Tayyorlanish jarayoni: 65%</small>
+                                    </div>
+                                    <div class="col-md-4 text-md-end">
+                                        <p class="fw-bold text-primary">120,000 so'm</p>
+                                        <p class="text-muted">12.10.2023</p>
+                                        <button class="btn btn-outline-primary btn-sm">Batafsil</button>
+                                        <button class="btn btn-outline-secondary btn-sm mt-1">Bekor Qilish</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card order-card">
+                            <div class="card-body">
+                                <span class="status-badge badge bg-success">Yakunlangan</span>
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-4.0.3" alt="Product" class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Qulupnayli Tort</h5>
+                                        <p class="text-muted mb-1">Shirin Non</p>
+                                        <p class="mb-1">Miqdor: 1 ta • O'rta</p>
+                                        <p class="mb-0">Buyurtma raqami: #TB12340</p>
+                                    </div>
+                                    <div class="col-md-4 text-md-end">
+                                        <p class="fw-bold text-primary">135,000 so'm</p>
+                                        <p class="text-muted">10.10.2023</p>
+                                        <button class="btn btn-outline-primary btn-sm">Batafsil</button>
+                                        <button class="btn btn-outline-success btn-sm mt-1">Qayta Buyurtma</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card order-card">
+                            <div class="card-body">
+                                <span class="status-badge badge bg-success">Yakunlangan</span>
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <img src="https://images.unsplash.com/photo-1511018556340-c169b73e8a17?ixlib=rb-4.0.3" alt="Product" class="img-fluid rounded">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Pirojniy</h5>
+                                        <p class="text-muted mb-1">Shirin Non</p>
+                                        <p class="mb-1">Miqdor: 10 ta</p>
+                                        <p class="mb-0">Buyurtma raqami: #TB12338</p>
+                                    </div>
+                                    <div class="col-md-4 text-md-end">
+                                        <p class="fw-bold text-primary">80,000 so'm</p>
+                                        <p class="text-muted">08.10.2023</p>
+                                        <button class="btn btn-outline-primary btn-sm">Batafsil</button>
+                                        <button class="btn btn-outline-success btn-sm mt-1">Qayta Buyurtma</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="#" class="btn btn-primary">Barcha Buyurtmalarni Ko'rish</a>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab -->
+                    <div class="tab-pane fade" id="favorites" role="tabpanel">
+                        <h4 class="mb-4">Sevimli Mahsulotlar</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card product-card">
+                                    <button class="btn btn-danger btn-sm position-absolute" style="top: 10px; right: 10px;">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3" class="card-img-top" alt="Product" height="180">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Chokoladli Tort</h5>
+                                        <p class="card-text">Osiyo Nonvoyi</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">120,000 so'm</span>
+                                            <button class="btn btn-primary btn-sm">Buyurtma Berish</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card product-card">
+                                    <button class="btn btn-danger btn-sm position-absolute" style="top: 10px; right: 10px;">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                    <img src="https://images.unsplash.com/photo-1587248720328-4daa08f11b9e?ixlib=rb-4.0.3" class="card-img-top" alt="Product" height="180">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Bolalar Torti</h5>
+                                        <p class="card-text">Tortlar Olami</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">150,000 so'm</span>
+                                            <button class="btn btn-primary btn-sm">Buyurtma Berish</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card product-card">
+                                    <button class="btn btn-danger btn-sm position-absolute" style="top: 10px; right: 10px;">
+                                        <i class="fas fa-heart"></i>
+                                    </button>
+                                    <img src="https://images.unsplash.com/photo-1511018556340-c169b73e8a17?ixlib=rb-4.0.3" class="card-img-top" alt="Product" height="180">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Pirojniy</h5>
+                                        <p class="card-text">Shirin Non</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-primary">8,000 so'm/dona</span>
+                                            <button class="btn btn-primary btn-sm">Buyurtma Berish</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div class="tab-pane fade" id="reviews" role="tabpanel">
+                        <h4 class="mb-4">Mening Sharhlarim</h4>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Chokoladli Tort</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                                <p class="text-muted">Osiyo Nonvoyi • 12.10.2023</p>
+                                <p>Judayam mazali tort edi. Chokoladi ham zo'r, qaymog'i ham. Keyingi safar yana buyurtma beraman.</p>
+                            </div>
+                        </div>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h5>Pirojniy</h5>
+                                    <div class="text-warning">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="text-muted">Shirin Non • 08.10.2023</p>
+                                <p>Pirojniylar juda mazali va yangi edi. Xamiri yumshoq, go'shti mazali. Tavsiya etaman!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Profilni Tahrirlash</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3 text-center">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3" alt="Avatar" class="rounded-circle mb-2" width="80" height="80">
+                            <br>
+                            <button type="button" class="btn btn-sm btn-outline-primary">Rasm Yuklash</button>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="userFirstName" class="form-label">Ism</label>
+                                <input type="text" class="form-control" id="userFirstName" value="Ali">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="userLastName" class="form-label">Familiya</label>
+                                <input type="text" class="form-control" id="userLastName" value="Valiyev">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userPhone" class="form-label">Telefon Raqami</label>
+                            <div class="input-group">
+                                <span class="input-group-text">+998</span>
+                                <input type="tel" class="form-control" id="userPhone" value="90 123 45 67">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Elektron Pochta (ixtiyoriy)</label>
+                            <input type="email" class="form-control" id="userEmail" value="ali.valiyev@example.com">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor Qilish</button>
+                    <button type="button" class="btn btn-primary">O'zgarishlarni Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="modal fade" id="addressModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Manzilni O'zgartirish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="userRegion" class="form-label">Viloyat</label>
+                            <select class="form-select" id="userRegion">
+                                <option selected>Toshkent shahri</option>
+                                <option>Toshkent viloyati</option>
+                                <option>Samarqand</option>
+                                <option>Buxoro</option>
+                                <option>Andijon</option>
+                                <option>Farg'ona</option>
+                                <option>Namangan</option>
+                                <option>Qashqadaryo</option>
+                                <option>Surxondaryo</option>
+                                <option>Jizzax</option>
+                                <option>Xorazm</option>
+                                <option>Navoiy</option>
+                                <option>Sirdaryo</option>
+                                <option>Qoraqalpog'iston</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userDistrict" class="form-label">Tuman</label>
+                            <select class="form-select" id="userDistrict">
+                                <option selected>Yunusobod</option>
+                                <option>Mirzo Ulug'bek</option>
+                                <option>Yashnobod</option>
+                                <option>Chilonzor</option>
+                                <option>Mirobod</option>
+                                <option>Olmazor</option>
+                                <option>Bektemir</option>
+                                <option>Shayxontohur</option>
+                                <option>Uchtepa</option>
+                                <option>Sergeli</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userAddress" class="form-label">Ko'cha va uy raqami</label>
+                            <textarea class="form-control" id="userAddress" rows="2">Farobiy ko'chasi, 45-uy</textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor Qilish</button>
+                    <button type="button" class="btn btn-primary">Saqlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yangi Buyurtma Berish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <div class="customizer-container">
+                                <h5 class="mb-3">Mahsulot Turi</h5>
+                                <div class="d-flex gap-2 mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="productType" id="tortType" checked>
+                                        <label class="form-check-label" for="tortType">
+                                            Tort
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="productType" id="pirojniyType">
+                                        <label class="form-check-label" for="pirojniyType">
+                                            Pirojniy
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="productType" id="nonType">
+                                        <label class="form-check-label" for="nonType">
+                                            Non
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3">O'lcham</h5>
+                                <div class="size-selector mb-4">
+                                    <div class="size-option selected" data-size="small">
+                                        <h6>Kichik</h6>
+                                        <p class="mb-0">2-4 kishi</p>
+                                        <small class="text-primary">+80,000 so'm</small>
+                                    </div>
+                                    <div class="size-option" data-size="medium">
+                                        <h6>O'rta</h6>
+                                        <p class="mb-0">5-8 kishi</p>
+                                        <small class="text-primary">+120,000 so'm</small>
+                                    </div>
+                                    <div class="size-option" data-size="large">
+                                        <h6>Katta</h6>
+                                        <p class="mb-0">9-12 kishi</p>
+                                        <small class="text-primary">+160,000 so'm</small>
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3">Nonvoy Tanlash</h5>
+                                <div class="baker-selector mb-4">
+                                    <div class="baker-option selected" data-baker="1">
+                                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3" class="rounded-circle mb-2" width="50" height="50">
+                                        <h6>Osiyo Nonvoyi</h6>
+                                        <small class="text-warning">
+                                            <i class="fas fa-star"></i> 4.5
+                                        </small>
+                                    </div>
+                                    <div class="baker-option" data-baker="2">
+                                        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3" class="rounded-circle mb-2" width="50" height="50">
+                                        <h6>Shirin Non</h6>
+                                        <small class="text-warning">
+                                            <i class="fas fa-star"></i> 4.2
+                                        </small>
+                                    </div>
+                                    <div class="baker-option" data-baker="3">
+                                        <img src="https://images.unsplash.com/photo-1566554273541-37a9ca77b91f?ixlib=rb-4.0.3" class="rounded-circle mb-2" width="50" height="50">
+                                        <h6>Tortlar Olami</h6>
+                                        <small class="text-warning">
+                                            <i class="fas fa-star"></i> 4.8
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3">Maxsus Izoh</h5>
+                                <textarea class="form-control" rows="2" placeholder="Maxsus istaklar yoki allergiya haqida ma'lumot..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="order-summary">
+                                <h5 class="mb-3">Buyurtma Xulosasi</h5>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Mahsulot:</span>
+                                    <span>Chokoladli Tort</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>O'lcham:</span>
+                                    <span>Kichik (2-4 kishi)</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Nonvoy:</span>
+                                    <span>Osiyo Nonvoyi</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Mahsulot Narxi:</span>
+                                    <span>80,000 so'm</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Yetkazib Berish:</span>
+                                    <span>20,000 so'm</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <strong>Jami:</strong>
+                                    <strong>100,000 so'm</strong>
+                                </div>
+                                <button class="btn btn-primary w-100">Buyurtma Berish</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Size selection functionality
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                updateOrderSummary();
+            });
+        });
+
+        // Baker selection functionality
+        document.querySelectorAll('.baker-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.baker-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                updateOrderSummary();
+            });
+        });
+
+        // Product type selection functionality
+        document.querySelectorAll('input[name="productType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                updateOrderSummary();
+            });
+        });
+
+        // Update order summary based on selections
+        function updateOrderSummary() {
+            // This function would update the order summary based on selections
+            // For demonstration, we'll just log the changes
+            const selectedSize = document.querySelector('.size-option.selected').getAttribute('data-size');
+            const selectedBaker = document.querySelector('.baker-option.selected').getAttribute('data-baker');
+            const productType = document.querySelector('input[name="productType"]:checked').id;
+
+            console.log(`Selected: ${productType}, Size: ${selectedSize}, Baker: ${selectedBaker}`);
+        }
+
+        // Favorites functionality
+        document.querySelectorAll('.product-card .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('fa-heart')) {
+                    this.classList.remove('btn-danger');
+                    this.classList.add('btn-outline-danger');
+                    icon.classList.replace('fas', 'far');
+                } else {
+                    this.classList.remove('btn-outline-danger');
+                    this.classList.add('btn-danger');
+                    icon.classList.replace('far', 'fas');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
